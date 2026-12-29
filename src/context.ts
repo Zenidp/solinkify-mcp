@@ -1,15 +1,18 @@
-import type { Keypair } from '@solana/web3.js';
-import type { Connection } from '@solana/web3.js';
 import type { McpConfig } from './config.js';
 import type { SpendGuard } from './guard.js';
+import type { Payer } from './x402.js';
 
 export interface ToolContext {
   config: McpConfig;
-  wallet: Keypair;
-  connection: Connection;
+  payer: Payer;
   guard: SpendGuard;
 }
 
-/** Solinkify program id (identical devnet & mainnet). */
-export const PROGRAM_ID =
-  process.env['SOLINKIFY_PROGRAM_ID'] ?? 'A8qSJCS2uxxnEMdCcpjX2L8hUUMydoeCi5xq5qvzS22B';
+/** Uniform MCP text result (bigint-safe). */
+export function textResult(data: unknown): { content: { type: 'text'; text: string }[] } {
+  const text =
+    typeof data === 'string'
+      ? data
+      : JSON.stringify(data, (_k, v: unknown) => (typeof v === 'bigint' ? v.toString() : v), 2);
+  return { content: [{ type: 'text', text }] };
+}

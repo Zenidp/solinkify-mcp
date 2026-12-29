@@ -1,7 +1,7 @@
 {
   "name": "@solinkify/mcp",
-  "version": "0.3.3",
-  "description": "Solinkify MCP server — let AI agents pay for gated content (x402), buy and rate datasets, and settle store checkouts on Solana, with hard spending caps.",
+  "version": "0.4.6",
+  "description": "Solinkify MCP server: let AI agents pay any x402 resource (USDC on Solana, batch-settlement and exact) with hard spending caps.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -23,14 +23,15 @@
     "build": "tsc",
     "dev": "tsc --watch",
     "clean": "rm -rf dist",
-    "prepublishOnly": "npm run clean && npm run build"
+    "prepublishOnly": "npm run clean && npm run build",
+    "test": "npm run build && node --test test/*.test.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0",
-    "@solana/spl-token": "^0.4.14",
-    "@solana/web3.js": "^1.95.0",
-    "@solinkify/gate-sdk": "^0.2.2",
-    "bs58": "^5.0.0",
+    "@solana/kit": "8.6.0",
+    "@x402/core": "2.35.0",
+    "@x402/fetch": "2.35.0",
+    "@x402/svm": "2.35.0",
     "zod": "^3.24.0"
   },
   "devDependencies": {

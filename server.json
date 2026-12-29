@@ -1,58 +1,58 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.solinkify/mcp",
-  "description": "Pay for x402 paywalls, datasets, and store checkouts on Solana, behind hard spending caps.",
+  "description": "Pay any x402 resource (model APIs, data, pages) in USDC on Solana, behind hard spending caps.",
   "websiteUrl": "https://solinkify.com/docs",
-  "version": "0.3.3",
+  "version": "0.4.6",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@solinkify/mcp",
-      "version": "0.3.3",
+      "version": "0.4.6",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "SOLINKIFY_WALLET_PATH",
-          "description": "Path to the agent's Solana JSON keypair (solana-keygen new -o agent-keypair.json). Needed by the tools that spend; discovery and search tools run without it.",
-          "isRequired": false,
-          "format": "string",
-          "isSecret": false
-        },
-        {
-          "name": "SOLINKIFY_MAX_PAYMENT_USD",
-          "description": "Hard cap for a single payment in USD (default 1)",
-          "isRequired": false,
-          "format": "number",
-          "isSecret": false
-        },
-        {
-          "name": "SOLINKIFY_DAILY_CAP_USD",
-          "description": "Hard cap for total spend per UTC day in USD (default 10)",
-          "isRequired": false,
-          "format": "number",
-          "isSecret": false
-        },
-        {
-          "name": "SOLINKIFY_OWNER_WALLET",
-          "description": "Owner mode (ADR-008): base58 address of the wallet that funds pay_checkout through its on-chain SpendAuthority. The agent signs but never holds the owner's funds; per-payment cap, daily ceiling and revoke are enforced by the Solana program. Unset means payments come from the agent wallet.",
+          "description": "Path to the agent's Solana JSON keypair holding USDC (solana-keygen new -o agent-keypair.json). Needed by the tools that pay; x402_quote runs without it.",
           "isRequired": false,
           "format": "string",
           "isSecret": false
         },
         {
           "name": "SOLINKIFY_NETWORK",
-          "description": "devnet (default) or mainnet-beta",
+          "description": "devnet (default) or mainnet",
           "isRequired": false,
           "format": "string",
           "isSecret": false
         },
         {
           "name": "SOLANA_RPC_URL",
-          "description": "Custom Solana RPC endpoint (defaults to the network's public RPC)",
+          "description": "Solana RPC endpoint (defaults to the network's public RPC; a private one is recommended)",
           "isRequired": false,
           "format": "string",
+          "isSecret": false
+        },
+        {
+          "name": "SOLINKIFY_MAX_PAYMENT_USD",
+          "description": "Hard cap for a single request in USD (default 0.1)",
+          "isRequired": false,
+          "format": "number",
+          "isSecret": false
+        },
+        {
+          "name": "SOLINKIFY_DAILY_CAP_USD",
+          "description": "Hard cap for total spend per UTC day in USD, per network (default 5)",
+          "isRequired": false,
+          "format": "number",
+          "isSecret": false
+        },
+        {
+          "name": "SOLINKIFY_MAX_DEPOSIT_USD",
+          "description": "Largest deposit locked in one payment channel in USD (default 1); unused deposit is refundable",
+          "isRequired": false,
+          "format": "number",
           "isSecret": false
         }
       ]

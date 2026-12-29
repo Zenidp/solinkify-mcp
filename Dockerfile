@@ -2,7 +2,7 @@
 #
 #   docker build -t solinkify-mcp .
 #   docker run -i --rm solinkify-mcp                 # starts, lists tools, no wallet needed
-#   docker run -i --rm -v $PWD/agent.json:/wallet.json:ro \
+#   docker run -i --rm -v $PWD/agent.json:/wallet.json:ro -v solinkify-state:/home/node/.solinkify \
 #     -e SOLINKIFY_WALLET_PATH=/wallet.json solinkify-mcp    # able to pay
 #
 # stdin/stdout carry the MCP protocol, so `-i` is required and nothing may be

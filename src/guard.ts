@@ -2,6 +2,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
+/** To USDC's 6 decimals, so sums of prices carry no float noise. */
+const usd6 = (n: number): number => Math.round(n * 1e6) / 1e6;
+
 /**
  * Hard spending guard. An LLM holds this wallet, so every outgoing payment is
  * checked against a per-payment cap AND a daily cap. Fail-closed: if the state
@@ -27,7 +30,7 @@ export class SpendGuard {
         date?: string;
         spentUsd?: number;
       };
-      return raw.date === this.today() && typeof raw.spentUsd === 'number' ? raw.spentUsd : 0;
+      return raw.date === this.today() && typeof raw.spentUsd === 'number' ? usd6(raw.spentUsd) : 0;
     } catch (err) {
       // Missing file = fresh start; anything else = fail closed.
       if ((err as NodeJS.ErrnoException).code === 'ENOENT') return 0;
@@ -36,7 +39,7 @@ export class SpendGuard {
   }
 
   remainingToday(): number {
-    return Math.max(0, this.dailyCapUsd - this.spentToday());
+    return Math.max(0, usd6(this.dailyCapUsd - this.spentToday()));
   }
 
   /** Throws with an agent-readable message if the payment must not happen. */
@@ -58,8 +61,10 @@ export class SpendGuard {
   }
 
   record(amountUsd: number): void {
-    const next = { date: this.today(), spentUsd: this.spentToday() + amountUsd };
-    fs.mkdirSync(path.dirname(this.statePath), { recursive: true });
-    fs.writeFileSync(this.statePath, JSON.stringify(next));
+    const next = { date: this.today(), spentUsd: usd6(this.spentToday() + amountUsd) };
+    fs.mkdirSync(path.dirname(this.statePath), { recursive: true, mode: 0o700 });
+    const tmp = `${this.statePath}.${process.pid}.tmp`;
+    fs.writeFileSync(tmp, JSON.stringify(next), { mode: 0o600 });
+    fs.renameSync(tmp, this.statePath);
   }
 }
