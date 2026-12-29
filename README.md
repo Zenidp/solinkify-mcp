@@ -12,6 +12,11 @@ program). Every later request to that seller is paid with a signed voucher:
 no transaction, no wallet prompt, typically under a second. The unused deposit
 comes back with `x402_refund`, or by itself once the channel sits idle.
 
+[![solinkify-mcp on Glama](https://glama.ai/mcp/servers/Zenidp/solinkify-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Zenidp/solinkify-mcp)
+
+On [Glama](https://glama.ai/mcp/servers/Zenidp/solinkify-mcp) you can browse the
+tools, check the quality score, and try the server online before installing it.
+
 ## Quick start
 
 Add to your MCP host config (e.g. Claude Desktop `claude_desktop_config.json`):
